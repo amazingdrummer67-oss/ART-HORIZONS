@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ART-Horizons | L'expertise ARTELIA pour les Sites et Sols Pollués</title>
+    <style>
+        :root {
+            /* Palette inspirée par la charte ARTELIA (Bleu corporate, Vert/Rouge de contraste) */
+            --primary: #003B5C;
+            /* Bleu foncé corporate */
+            --secondary: #009640;
+            /* Vert environnement très lisible */
+            --accent: #E30613;
+            /* Rouge pour les points d'alertes */
+            --success: #00B140;
+            /* Vert franc succès */
+            --light: #ecf0f1;
+            --text: #333;
+            --gradient: linear-gradient(135deg, #002D47 0%, #004B76 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            color: var(--text);
+            line-height: 1.6;
+            background-color: #f9f9f9;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--secondary);
+        }
+
+        .btn-download {
+            background: var(--secondary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-download:hover {
+            background: #007A33;
+            /* Un vert un peu plus sombre au hover */
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 150, 64, 0.4);
+        }
+
+        /* Hero Section */
+        header {
+            background: var(--gradient);
+            color: white;
+            padding: 120px 5% 180px;
+            text-align: center;
+            /* Courbe douce au lieu de l'angle droit (Configuration réimaginée) */
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+            font-weight: 800;
+        }
+
+        .subtitle {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        /* Features Grid */
+        .features {
+            padding: 50px 10%;
+            margin-top: -90px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px; /* Coins arrondis plus discrets */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+            /* Transformation cubique : donne un effet élastique et qualitatif à l'animation de survol */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            border: 1px solid rgba(0, 0, 0, 0.05); /* Bordure très fine globale */
+            border-left: 5px solid var(--secondary); /* Barre de couleur sur la gauche au lieu du haut */
+            position: relative;
+            overflow: hidden;
+            display: flex; /* Flexbox permet de gérer finement l'espacement intérieur */
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-8px) scale(1.02); /* Soulève et grossit légèrement la carte */
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .card-icon {
+            font-size: 1.8rem;
+            background: rgba(0, 150, 64, 0.1); /* Fond vert légèrement transparent */
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px; /* Forme de l'icône, carré arrondi */
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        /* Demo Section */
+        .demo-section {
+            padding: 80px 10%;
+            background: white;
+            text-align: center;
+        }
+
+        .demo-container {
+            background: #000;
+            width: 100%;
+            max-width: 1000px;
+            height: 500px;
+            margin: 40px auto 0;
+            border-radius: 15px;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* AI Section */
+        .ai-section {
+            background: #1a252f;
+            color: white;
+            padding: 100px 10%;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-section::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 50%;
+            z-index: 0;
+        }
+
+        .ai-content {
+            flex: 1;
+            min-width: 350px;
+            z-index: 1;
+        }
+
+        .ai-visual {
+            flex: 1;
+            text-align: center;
+            font-size: 8rem;
+            animation: float 3s ease-in-out infinite;
+            text-shadow: 0 0 50px rgba(0, 150, 64, 0.3);
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-40px);
+            }
+
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        /* Carousel Styles */
+        .carousel-track {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            height: 100%;
+            width: 100%;
+        }
+
+        .carousel-slide {
+            flex: 0 0 100%;
+            min-width: 0;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: none;
+            font-size: 2rem;
+            width: 50px;
+            height: 50px;
+            cursor: pointer;
+            z-index: 10;
+            border-radius: 50%;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--primary);
+        }
+
+        .prev-btn {
+            left: 20px;
+        }
+
+        .next-btn {
+            right: 20px;
+        }
+
+        .carousel-dots {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .dot.active {
+            background: white;
+            transform: scale(1.3);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Formulaire & Tuto */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--primary);
+        }
+
+        .feedback-section,
+        .tuto-section {
+            padding: 80px 10%;
+            background: #fdfdfd;
+        }
+
+        .tuto-section {
+            background: white;
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-top: 5px solid var(--success);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            transition: 0.3s;
+            font-size: 1rem;
+        }
+
+        .form-control:focus {
+            border-color: var(--secondary);
+            outline: none;
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            background: var(--success);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.3s;
+        }
+
+        .btn-submit:hover {
+            background: #009640;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 150, 64, 0.3);
+        }
+
+        /* Tutoriels */
+        .tuto-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .tuto-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+            transition: 0.3s;
+            border: 1px solid #eee;
+        }
+
+        .tuto-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .video-container {
+            padding-bottom: 56.25%;
+            position: relative;
+            height: 0;
+            background-color: #000;
+            background-size: cover;
+            background-position: center;
+            cursor: pointer;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .video-play-btn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2rem;
+            transition: 0.3s;
+            border: 2px solid white;
+        }
+
+        .video-container:hover .video-play-btn {
+            background: var(--secondary);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .tuto-content {
+            padding: 20px;
+        }
+
+        .tuto-tag {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .tag-start {
+            background: #e8f8f5;
+            color: var(--success);
+        }
+
+        .tag-adv {
+            background: #fef9e7;
+            color: #d4ac0d;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+            margin-top: 0;
+        }
+
+        .footer-logo {
+            font-size: 2.2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">
+            <!-- Ajout du logo ARTELIA à côté -->
+            <img src="images/logo_ARTELIA.jpg" alt="Logo ARTELIA" style="height: 40px; object-fit: contain; margin-right: 15px; border-right: 2px solid #ddd; padding-right: 15px;">
+            <img src="images/logo_ART_HORIZONS.png" alt="Logo ART-Horizons" style="height: 45px; object-fit: contain;">
+        </div>
+        <div class="nav-links">
+            <a href="#features">Fonctionnalités ARTELIA</a>
+            <a href="#tutoriels">Tutoriels</a>
+            <a href="#ai">Module IA</a>
+            <a href="#feedback">Support</a>
+            <a href="#download" class="btn-download">Télécharger v1.0</a>
+        </div>
+    </nav>
+
+    <header>
+        <h1>ART-Horizons<br>L'innovation SSP par ARTELIA</h1>
+        <p class="subtitle">
+            Connectez vos fichiers d'analyses (Excel) à vos entités géographiques :<br>
+            <strong>Eaux, Sols, Gaz du sol & Fouilles.</strong><br>
+            Bénéficiez désormais des outils ARTELIA intégrés : modules d'interpolation 2D exclusifs et génération
+            automatique de coupes de sol standardisées.
+        </p>
+        <div style="display: flex; gap: 15px; justify-content: center;">
+            <a href="#download" class="btn-download" style="font-size: 1.1rem; padding: 15px 40px;">Installer le Plugin
+                🚀</a>
+            <a href="#features"
+                style="padding: 15px 40px; color: white; border: 2px solid rgba(255,255,255,0.3); border-radius: 50px; text-decoration: none; font-weight: bold; transition:0.3s">En
+                savoir plus</a>
+        </div>
+    </header>
+
+    <section class="features" id="features">
+        <div class="card">
+            <div class="card-icon">📋</div>
+            <h3>Listing MOE Terrassement</h3>
+            <p>Liste automatiquement et efficacement des prélèvements réalisés en MOE Terrassement (suite à une acquisition QFIELD).</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🔗</div>
+            <h3>Connexion Spatiale</h3>
+            <p>Associe intelligemment les résultats d'analyses à vos entités géographiques de manière transparente.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🕸️</div>
+            <h3>Graphiques Radar</h3>
+            <p>Génération de puissants graphiques Radar pour visualiser et comparer les multi-paramètres d'analyses.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📈</div>
+            <h3>Graphiques Lignes</h3>
+            <p>Réalisation de graphiques lignes dynamiques pour observer l'évolution temporelle et la répartition.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🏷️</div>
+            <h3>Aide aux Étiquettes</h3>
+            <p>Assistance automatisée pour placer et formater intelligemment vos étiquettes sur vos rendus SIG.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🌐</div>
+            <h3>Ressources Utiles</h3>
+            <p>Connexion rapide aux plateformes indispensables : BRGM, Géoportail, et tutoriels QFIELD ciblés.</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💻</div>
+            <h3>Interface Dédiée</h3>
+            <p>Site internet compagnon pour accéder à la notice du logiciel, aux tutoriels et déposer des tickets d'assistance (remontées informatiques).</p>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">📥</div>
+            <h3>Téléchargement Auto</h3>
+            <p>Téléchargement synchronisé des données de terrain ARTELIA (formulaires, mises en page) sur un SIG de projet pour le terrain.</p>
+        </div>
+    </section>
+
+    <section class="ai-section" id="ai">
+        <div class="ai-content">
+            <h2 style="font-size: 2.5rem; margin-bottom: 20px;">🤖 Intelligence Artificielle & Expertise</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 30px; opacity: 0.9; color: #ecf0f1;">
+                <strong>ART-Horizons</strong> embarque un assistant IA local (via Ollama) capable de pré-analyser vos
+                statistiques de pollutions sans que vos données ne quittent ARTELIA.
+            </p>
+
+            <div
+                style="background: rgba(255,255,255,0.1); padding: 20px; border-radius: 10px; border-left: 4px solid var(--secondary);">
+                <p style="font-style: italic; font-size: 0.95rem;">
+                    "Le module 2D indique un foyer dense au niveau du forage F7, soutenu par les relevés PID en coupe de
+                    sol..."
+                </p>
+                <div style="margin-top: 10px; font-size: 0.8rem; opacity: 0.7;">— Exemple d'exploitation couplée</div>
+            </div>
+
+            <ul style="list-style: none; margin-top: 30px;">
+                <li style="margin-bottom: 10px;">🔒 <strong>100% Confidentiel :</strong> Modèle exécuté en local.</li>
+                <li style="margin-bottom: 10px;">👷 <strong>Paramétrage métier :</strong> IA pré-configurée pour
+                    l'ingénierie environnementale.</li>
+            </ul>
+        </div>
+        <div class="ai-visual">🧠</div>
+    </section>
+
+    <section class="demo-section">
+        <h2>Interface de l'Application</h2>
+        <p>Découvrez comment ART-Horizons s'intègre dans le pipeline QGIS.</p>
+
+        <div class="demo-container">
+            <button class="carousel-btn prev-btn">❮</button>
+            <button class="carousel-btn next-btn">❯</button>
+
+            <div class="carousel-track">
+                <div class="carousel-slide"><img src="images/accueil.png" alt="Accueil"></div>
+                <div class="carousel-slide"><img src="images/mailles_fouilles.png" alt="Mailles"></div>
+                <div class="carousel-slide"><img src="images/tableaux_dynamiques.png" alt="Tableaux Dynamiques"></div>
+                <div class="carousel-slide"><img src="images/partie_graphiques.png" alt="Graphiques"></div>
+                <div class="carousel-slide"><img src="images/exemples_graphiques.png" alt="Rendus"></div>
+                <div class="carousel-slide"><img src="images/générations_radars.png" alt="Radars"></div>
+            </div>
+
+            <div class="carousel-dots">
+                <div class="dot active"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="tuto-section" id="tutoriels">
+        <h2 class="section-title">🎓 Prise en main pour les Ingénieurs ARTELIA</h2>
+
+        <div class="tuto-grid">
+            <div class="tuto-card">
+                <div class="video-container" data-id="_kOwS0Wjidc"
+                    style="background-image: url('https://img.youtube.com/vi/_kOwS0Wjidc/maxresdefault.jpg');">
+                    <div class="video-play-btn">▶</div>
+                </div>
+                <div class="tuto-content">
+                    <span class="tuto-tag tag-start">INITIATION</span>
+                    <h3>Modules de base</h3>
+                    <p>Découvrez l'interface ART-Horizons et les fondamentaux de la connexion QGIS/Excel.</p>
+                </div>
+            </div>
+
+            <div class="tuto-card">
+                <div class="video-container" data-id="GV3jOf6bARU"
+                    style="background-image: url('https://img.youtube.com/vi/GV3jOf6bARU/maxresdefault.jpg');">
+                    <div class="video-play-btn">▶</div>
+                </div>
+                <div class="tuto-content">
+                    <span class="tuto-tag tag-adv">AVANCÉ ARTELIA</span>
+                    <h3>Interpolation & Coupes</h3>
+                    <p>Générez vos cartographies 2D et préparez vos coupes de sols pour les rapports.</p>
+                </div>
+            </div>
+        </div>
+
+        <div style="text-align: center; margin-top: 50px;">
+            <a href="notice/Notice_QFIELD_SSP.pdf" target="_blank" class="btn-download"
+                style="padding: 15px 30px; font-size: 1.1rem;">
+                📖 Accéder à la base de connaissance ARTELIA
+            </a>
+        </div>
+    </section>
+
+    <section class="feedback-section" id="feedback">
+        <h2 class="section-title">💬 Remarques & Évolutions de l'Outil</h2>
+        <div class="form-container">
+            <form id="feedbackForm" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>Nom & Prénom</label>
+                    <input type="text" name="name" id="name" class="form-control" placeholder="Collaborateur ARTELIA"
+                        required>
+                </div>
+                <div class="form-group">
+                    <label>Email ARTELIA</label>
+                    <input type="email" name="email" id="email" class="form-control"
+                        placeholder="prenom.nom@arteliagroup.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Type de retour</label>
+                    <select name="type" id="type" class="form-control">
+                        <option value="improvement">Idée d'amélioration / Module additionnel</option>
+                        <option value="bug">Problème technique (2D, Coupes...)</option>
+                        <option value="question">Question métier</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Détails</label>
+                    <textarea name="message" id="message" class="form-control"
+                        placeholder="Décrivez votre besoin ou le bug rencontré..." required></textarea>
+                </div>
+                <button type="submit" class="btn-submit" id="submitBtn">Envoyer à l'équipe Projet 🚀</button>
+            </form>
+            <div id="statusMessage" style="margin-top:20px; text-align:center; font-weight:bold;"></div>
+        </div>
+    </section>
+
+    <script>
+        // Gestion Foramulaire
+        document.getElementById("feedbackForm").addEventListener("submit", function (e) {
+            e.preventDefault();
+            var btn = document.getElementById("submitBtn");
+            var status = document.getElementById("statusMessage");
+            var originalText = btn.innerText;
+            btn.disabled = true;
+            btn.innerText = "Transmission...";
+            var formData = {
+                name: document.getElementById("name").value,
+                email: document.getElementById("email").value,
+                type: document.getElementById("type").value,
+                message: document.getElementById("message").value
+            };
+            var GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz1r5UkMureB4ftW6QoRny9LT3Nc_MeCCXkLITHqg9Yjpcqgj754WXz5nL9WGBdWOCzRw/exec";
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: "POST", mode: "no-cors", headers: { "Content-Type": "application/json" }, body: JSON.stringify(formData)
+            }).then(function () {
+                status.innerText = "✅ Retour ARTELIA bien transmis !";
+                status.style.color = "green";
+                document.getElementById("feedbackForm").reset();
+            }).catch(function (error) {
+                status.innerText = "❌ Erreur de réseau, vérifiez votre VPN.";
+                status.style.color = "red";
+            }).finally(function () {
+                btn.disabled = false;
+                btn.innerText = originalText;
+            });
+        });
+
+        // Vidéos YouTube Lazy Load
+        document.querySelectorAll('.video-container').forEach(function (container) {
+            container.addEventListener('click', function () {
+                var videoId = this.getAttribute('data-id');
+                if (videoId) {
+                    this.innerHTML = '<iframe src="https://www.youtube.com/embed/' + videoId + '?autoplay=1" frameborder="0" allowfullscreen></iframe>';
+                }
+            });
+        });
+
+        // Carousel
+        document.addEventListener('DOMContentLoaded', function () {
+            const track = document.querySelector('.carousel-track');
+            const slides = Array.from(track.children);
+            const nextBtn = document.querySelector('.next-btn');
+            const prevBtn = document.querySelector('.prev-btn');
+            const dots = Array.from(document.querySelectorAll('.dot'));
+            const container = document.querySelector('.demo-container');
+            let currentIndex = 0;
+            let autoPlayInterval;
+
+            function updateCarousel(index) {
+                track.style.transform = 'translateX(-' + (index * 100) + '%)';
+                dots.forEach(d => d.classList.remove('active'));
+                dots[index].classList.add('active');
+                currentIndex = index;
+            }
+
+            function nextSlide() { let newIndex = currentIndex + 1; if (newIndex >= slides.length) newIndex = 0; updateCarousel(newIndex); }
+            function prevSlide() { let newIndex = currentIndex - 1; if (newIndex < 0) newIndex = slides.length - 1; updateCarousel(newIndex); }
+
+            nextBtn.addEventListener('click', () => { nextSlide(); resetTimer(); });
+            prevBtn.addEventListener('click', () => { prevSlide(); resetTimer(); });
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => { updateCarousel(index); resetTimer(); });
+            });
+
+            function startTimer() { autoPlayInterval = setInterval(nextSlide, 8000); }
+            function stopTimer() { clearInterval(autoPlayInterval); }
+            function resetTimer() { stopTimer(); startTimer(); }
+
+            container.addEventListener('mouseenter', stopTimer);
+            container.addEventListener('mouseleave', startTimer);
+            startTimer();
+        });
+    </script>
+
+    <footer id="download">
+        <div class="footer-logo">
+            <img src="images/logo_ARTELIA.jpg" alt="Logo ARTELIA" style="height: 50px; border-radius: 4px;">
+            <img src="images/logo_ART_HORIZONS.png" alt="Logo ART-Horizons" style="height: 60px;">
+        </div>
+        <p style="margin-bottom: 30px; opacity: 0.8;">La solution technique avancée pour l'ingénierie environnementale
+            ARTELIA.</p>
+        <p style="margin: 20px 0;">Compatible Environnement ARTELIA (Windows / QGIS)</p>
+        <p style="margin-top: 60px; font-size: 0.8rem; opacity: 0.5;">&copy; 2026 ART-Horizons. Solution basé sur
+            Géo-SSP-Hère (développé par Dromatique). Solution adaptée en interne pour le groupe ARTELIA.</p>
+    </footer>
+
+</body>
+
+</html>
